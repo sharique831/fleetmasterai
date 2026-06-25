@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fleetmaster-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fleetmaster-service
+  template:
+    metadata:
+      labels:
+        app: fleetmaster-service
+    spec:
+      containers:
+        - name: api
+          image: fleetmaster/service:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: fleetmaster-service-config
+            - secretRef:
+                name: fleetmaster-service-secret
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080

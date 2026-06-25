@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FleetMasterAI.SharedKernel</AssemblyName>
+    <RootNamespace>FleetMasterAI.SharedKernel</RootNamespace>
+  </PropertyGroup>
+</Project>

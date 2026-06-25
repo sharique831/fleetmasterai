@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fleetmaster-service
+spec:
+  rules:
+    - host: api.fleetmaster.local
+      http:
+        paths:
+          - path: /service
+            pathType: Prefix
+            backend:
+              service:
+                name: fleetmaster-service
+                port:
+                  number: 80

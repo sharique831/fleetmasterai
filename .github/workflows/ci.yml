@@ -1,0 +1,42 @@
+name: FleetMaster AI CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  backend:
+    name: Backend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build identity api
+        run: dotnet build backend/services/identity/src/FleetMasterAI.Identity.Api/FleetMasterAI.Identity.Api.csproj --configuration Release
+      - name: Build driver api
+        run: dotnet build backend/services/driver/src/FleetMasterAI.Driver.Api/FleetMasterAI.Driver.Api.csproj --configuration Release
+      - name: Build fleet api
+        run: dotnet build backend/services/fleet/src/FleetMasterAI.Fleet.Api/FleetMasterAI.Fleet.Api.csproj --configuration Release
+
+  frontend:
+    name: Frontend dependency check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate package manifest
+        run: npm install --package-lock-only
